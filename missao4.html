@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Missão 01 – Visão Analítica</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #020617;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 50px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #e30613, #0033a0);
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      background: #020617;
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      background: #1e293b;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+
+    section {
+      max-width: 1000px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+
+    .card {
+      background: #020617;
+      border-left: 5px solid #e30613;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .voltar {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: linear-gradient(135deg, #e30613, #0033a0);
+      color: white;
+      padding: 14px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Missão 04 – Engenharia de Processos</h1>
+  <p>Projeto Grupo Casas Bahia & Mobil</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="missao1.html">Missão 01</a>
+  <a href="missao2.html">Missão 02</a>
+  <a href="missao3.html">Missão 03</a>
+  <a href="missao4.html">Missão 04</a>
+  <a href="missao5.html">Missão 05</a>
+</nav>
+
+<section>
+<div class="card">
+
+  <h2>Missão 04: Engenharia de Processos</h2>
+  <h3>Desenho do Fluxograma de Short Day Automatizado</h3>
+
+  <h3>Lógica do Fluxograma de Short Day Automatizado</h3>
+
+  <p>
+    O processo será desenhado com base em um sistema de automação que integra as fontes de
+    dados (Buzzmonitor e Planilha de Escala) e realiza a notificação.
+  </p>
+
+  <h4>1. O Gatilho</h4>
+
+  <p><strong>Gatilho:</strong> Lembrete Manual via Trello.</p>
+
+  <p>
+    <strong>Ferramenta:</strong> Plataforma de Automação (Ex: Zapier, Make, ou um script
+    Python agendado via cron que é acionado após a confirmação no Trello).
+  </p>
+
+  <p>
+    <strong>Lógica:</strong> O processo é iniciado quando o time de Liderança move um
+    cartão no Trello (Ex: "Rodar Short Day Semanal") para a coluna "Concluído" ou clica em
+    um botão de automação no cartão. Isso garante que o processo seja iniciado na
+    segunda-feira às 9h da manhã (ou outro dia/horário definido), mas com uma validação
+    humana de que todos os dados de entrada (metas, escala) estão prontos.
+  </p>
+
+  <h4>2. A Consulta (Varredura nas Fontes de Dados)</h4>
+
+  <p>
+    O sistema deve realizar duas consultas em paralelo para cada membro do esquadrão.
+  </p>
+
+  <h5>Consulta 2.1: Produtividade (Elegibilidade)</h5>
+
+  <p>
+    <strong>Fonte de Dados:</strong> Buzzmonitor (via API ou exportação automatizada).
+  </p>
+
+  <p><strong>Lógica:</strong></p>
+
+  <ul>
+    <li>
+      O sistema consulta o desempenho individual da semana anterior (ou período de
+      referência).
+    </li>
+    <li>
+      <strong>Decisão 1 (Produtividade):</strong> Se Produtividade Individual &gt;= Meta
+      Estabelecida, o colaborador é marcado como <strong>Elegível por Produtividade</strong>.
+    </li>
+    <li>
+      Se Produtividade Individual &lt; Meta Estabelecida, o colaborador é marcado como
+      <strong>Não Elegível</strong>.
+    </li>
+  </ul>
+
+  <h5>Consulta 2.2: Escala (Inelegibilidade)</h5>
+
+  <p>
+    <strong>Fonte de Dados:</strong> Planilha de Escala (armazenada em nuvem, ex: Google
+    Sheets, Excel Online, acessível via API).
+  </p>
+
+  <p><strong>Lógica:</strong></p>
+
+  <ul>
+    <li>
+      O sistema verifica a escala da semana atual para o colaborador.
+    </li>
+    <li>
+      <strong>Decisão 2 (Inelegibilidade):</strong> Se o colaborador tiver Folga Extra,
+      Folga de Aniversário, Atestado ou qualquer outro critério de inelegibilidade
+      registrado na planilha para a semana, ele é marcado como
+      <strong>Inelegível por Escala</strong>.
+    </li>
+    <li>
+      Se não houver impedimentos, ele é marcado como
+      <strong>Elegível por Escala</strong>.
+    </li>
+  </ul>
+
+  <h4>3. O Cruzamento e Decisão (Lógica de Concessão)</h4>
+
+  <p>
+    O sistema cruza os resultados das duas consultas para determinar o beneficiado e o
+    dia.
+  </p>
+
+  <p><strong>Lógica de Decisão Final:</strong></p>
+
+  <ul>
+    <li>
+      Um colaborador só é considerado <strong>Candidato ao Short Day</strong> se for
+      Elegível por Produtividade <strong>E</strong> Elegível por Escala.
+    </li>
+    <li>
+      O sistema cria uma lista de <strong>Candidatos ao Short Day</strong>.
+    </li>
+  </ul>
+
+  <p>
+    <strong>Lógica de Disponibilidade (Garantindo o Atendimento):</strong>
+  </p>
+
+  <ul>
+    <li>
+      O sistema define um <strong>Limite Diário de Short Days</strong>
+      (Ex: Máximo de 1 Short Day por dia para o esquadrão).
+    </li>
+    <li>
+      O sistema itera sobre a lista de Candidatos, priorizando (por ordem alfabética,
+      ou por maior excedente de meta, ou por rodízio).
+    </li>
+    <li>
+      Para o primeiro Candidato, o sistema verifica a escala e atribui o Short Day para o
+      primeiro dia útil disponível da semana que não exceda o Limite Diário de Short
+      Days.
+    </li>
+    <li>
+      O sistema registra o Short Day na Planilha de Escala e remove o colaborador da lista
+      de Candidatos para a semana.
+    </li>
+    <li>
+      O processo se repete até que todos os Short Days disponíveis para a semana
+      (limitados pelo número de Candidatos e pelo Limite Diário) sejam alocados.
+    </li>
+  </ul>
+
+  <h4>4. A Notificação</h4>
+
+  <p>
+    <strong>Estratégia de Comunicação:</strong> A notificação deve ser imediata, clara e
+    motivacional.
+  </p>
+
+  <p>
+    <strong>Para Quem:</strong> O colaborador beneficiado e o Líder/Gerente (para ciência).
+  </p>
+
+  <p>
+    <strong>Canal:</strong> E-mail (formal) e Google Chat (informal e imediato).
+  </p>
+
+  <p><strong>Lógica:</strong></p>
+
+  <ul>
+    <li>
+      O sistema envia um <strong>E-mail Formal</strong> ao colaborador, com cópia para o
+      Líder, informando a conquista do Short Day e o dia exato.
+    </li>
+    <li>
+      O sistema envia uma <strong>Mensagem no Google Chat</strong> (DM ou canal do
+      esquadrão), parabenizando o colaborador pelo desempenho e reforçando a cultura de
+      reconhecimento.
+    </li>
+  </ul>
+
+</div>
+
+<img src="fluxograma1.png">
+
+<img src="fluxograma2.png">
+
+
+</section>
+
+<a href="index.html" class="voltar">⬅ Voltar</a>
+
+</body>
+</html>
